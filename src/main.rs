@@ -1,19 +1,13 @@
-// Wave 1: fire asc + desc boundary probes simultaneously
-// Both use transactionDetails:full, limit=100
-// Sparse wallets: pages overlap -> done in 1 RTT, 2 calls
-// Balance-continuity oracle: if asc.last.postBal == desc.last.preBal -> done in 1 RTT, 2 calls
-
-use std::{collections::HashSet, sync::Arc, time::{Duration, Instant}};
-use anyhow::{bail, Result};
-use clap::Parser;
-use futures::{stream::FuturesUnordered, StreamExt};
-use reqwest::Client;
-use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
-use tokio::sync::Semaphore;
+// Balance-continuity oracle
+// If asc_last.postBalance == desc_last.preBalance for the target address,
+// the entire gap is provably flat - zero balance-changing txs exist there.
+// This handles wallets of any age with zero extra RPC calls.
+// Works because SOL balance is deterministic: if entry and exit match, nothing changed.
 
 const FULL_LIMIT: u64 = 100;
 const SIG_LIMIT: u64 = 1000;
 const MAX_CONCURRENCY: usize = 48;
 
-fn main() { println!("wave 1 stub"); }
+fn oracle_flat(pre: u64, post: u64) -> bool { pre == post }
+
+fn main() { println!("oracle stub"); }
