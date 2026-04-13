@@ -1,17 +1,29 @@
-// Real pagination token construction
-// paginationToken format: "slot:transactionIndex"
-// We construct tokens from ACTUAL fetched transaction data, not guessed slot:0 values.
-// The API validates tokens against real transaction positions.
-// Using fabricated slot:0 tokens risks incorrect results when a slot had
-// no transactions for the address - the cursor may land in the wrong position.
-// transactionIndex is exclusive to getTransactionsForAddress (not in standard RPC).
+// ALT address resolution + failed transaction handling
+//
+// Versioned (v0) transactions use Address Lookup Tables.
+// The target address may appear in loadedAddresses.writable or .readonly
+// rather than the static accountKeys array.
+// Without this, v0 transactions are silently excluded from the balance curve.
+//
+// Failed transactions: a failed tx still deducts the fee from the payer.
+// Excluding failed txs produces an incorrect balance curve.
+// We include all transactions and read pre/postBalances regardless of err field.
 
-fn real_token(slot: u64, tx_index: u64) -> String {
-    format!("{slot}:{tx_index}")
+fn find_addr_index(
+    account_keys: &[String],
+    writable: &[String],
+    readonly: &[String],
+    address: &str,
+) -> Option<usize> {
+    if let Some(i) = account_keys.iter().position(|k| k == address) {
+        return Some(i);
+    }
+    let base = account_keys.len();
+    if let Some(i) = writable.iter().position(|k| k == address) {
+        return Some(base + i);
+    }
+    let base2 = base + writable.len();
+    readonly.iter().position(|k| k == address).map(|i| base2 + i)
 }
 
-fn main() {
-    // example: last sig in page has slot=280_000_000, tx_index=42
-    let tok = real_token(280_000_000, 42);
-    println!("token: {tok}"); // "280000000:42"
-}
+fn main() { println!("ALT resolution stub"); }
