@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" font-family="monospace">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0d1a"/>
+      <stop offset="100%" stop-color="#0a0a12"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14F195"/>
+      <stop offset="100%" stop-color="#00c97a"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9945FF"/>
+      <stop offset="100%" stop-color="#7b2fe0"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00c2ff"/>
+      <stop offset="100%" stop-color="#0080cc"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect width="860" height="420" fill="url(#bg)" rx="12"/>
+
+  <!-- title -->
+  <text x="430" y="36" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="bold" letter-spacing="3">PROBE AND SATURATE ALGORITHM</text>
+  <line x1="60" y1="48" x2="800" y2="48" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+
+  <!-- WAVE 1 label -->
+  <text x="60" y="80" font-size="10" fill="#14F195" letter-spacing="2" font-weight="bold">WAVE 1  /  1 RTT</text>
+
+  <!-- asc probe box -->
+  <rect x="60" y="90" width="160" height="52" rx="6" fill="none" stroke="url(#green)" stroke-width="1.5"/>
+  <text x="140" y="111" text-anchor="middle" font-size="10" fill="#14F195" font-weight="bold">ASC BOUNDARY</text>
+  <text x="140" y="127" text-anchor="middle" font-size="9" fill="#aaaaaa">full  limit=100</text>
+  <text x="140" y="140" text-anchor="middle" font-size="9" fill="#aaaaaa">first 100 txs</text>
+
+  <!-- desc probe box -->
+  <rect x="240" y="90" width="160" height="52" rx="6" fill="none" stroke="url(#green)" stroke-width="1.5"/>
+  <text x="320" y="111" text-anchor="middle" font-size="10" fill="#14F195" font-weight="bold">DESC BOUNDARY</text>
+  <text x="320" y="127" text-anchor="middle" font-size="9" fill="#aaaaaa">full  limit=100</text>
+  <text x="320" y="140" text-anchor="middle" font-size="9" fill="#aaaaaa">last 100 txs</text>
+
+  <!-- parallel arrow -->
+  <text x="228" y="120" text-anchor="middle" font-size="9" fill="#555555">parallel</text>
+
+  <!-- decision diamond -->
+  <polygon points="430,90 490,116 430,142 370,116" fill="none" stroke="#9945FF" stroke-width="1.5"/>
+  <text x="430" y="112" text-anchor="middle" font-size="9" fill="#9945FF">pages</text>
+  <text x="430" y="124" text-anchor="middle" font-size="9" fill="#9945FF">overlap?</text>
+
+  <!-- YES path -->
+  <line x1="430" y1="142" x2="430" y2="175" stroke="#14F195" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="440" y="162" font-size="9" fill="#14F195">YES</text>
+  <rect x="370" y="175" width="120" height="36" rx="6" fill="#14F195" fill-opacity="0.12" stroke="#14F195" stroke-width="1.2"/>
+  <text x="430" y="196" text-anchor="middle" font-size="10" fill="#14F195" font-weight="bold">DONE</text>
+  <text x="430" y="208" text-anchor="middle" font-size="9" fill="#aaaaaa">2 calls  1 RTT</text>
+
+  <!-- continuity oracle box -->
+  <rect x="540" y="90" width="180" height="52" rx="6" fill="none" stroke="#9945FF" stroke-width="1.5"/>
+  <text x="630" y="108" text-anchor="middle" font-size="10" fill="#9945FF" font-weight="bold">CONTINUITY ORACLE</text>
+  <text x="630" y="122" text-anchor="middle" font-size="9" fill="#aaaaaa">asc.last.postBal</text>
+  <text x="630" y="135" text-anchor="middle" font-size="9" fill="#aaaaaa">== desc.last.preBal ?</text>
+
+  <!-- oracle YES -->
+  <line x1="630" y1="142" x2="630" y2="175" stroke="#14F195" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="640" y="162" font-size="9" fill="#14F195">flat gap</text>
+  <rect x="570" y="175" width="120" height="36" rx="6" fill="#14F195" fill-opacity="0.12" stroke="#14F195" stroke-width="1.2"/>
+  <text x="630" y="196" text-anchor="middle" font-size="10" fill="#14F195" font-weight="bold">DONE</text>
+  <text x="630" y="208" text-anchor="middle" font-size="9" fill="#aaaaaa">2 calls  1 RTT</text>
+
+  <!-- NO path arrow from decision -->
+  <line x1="490" y1="116" x2="540" y2="116" stroke="#9945FF" stroke-width="1.2"/>
+  <polygon points="537,112 545,116 537,120" fill="#9945FF"/>
+
+  <!-- WAVE 2 label -->
+  <line x1="60" y1="240" x2="800" y2="240" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+  <text x="60" y="262" font-size="10" fill="#00c2ff" letter-spacing="2" font-weight="bold">WAVE 2  /  2 RTTs</text>
+
+  <!-- sig sweep boxes -->
+  <rect x="60" y="272" width="100" height="44" rx="5" fill="none" stroke="url(#blue)" stroke-width="1.2"/>
+  <text x="110" y="290" text-anchor="middle" font-size="9" fill="#00c2ff">SIG SWEEP</text>
+  <text x="110" y="303" text-anchor="middle" font-size="8" fill="#888888">window 1</text>
+  <text x="110" y="314" text-anchor="middle" font-size="8" fill="#888888">sigs  1000</text>
+
+  <rect x="170" y="272" width="100" height="44" rx="5" fill="none" stroke="url(#blue)" stroke-width="1.2"/>
+  <text x="220" y="290" text-anchor="middle" font-size="9" fill="#00c2ff">SIG SWEEP</text>
+  <text x="220" y="303" text-anchor="middle" font-size="8" fill="#888888">window 2</text>
+  <text x="220" y="314" text-anchor="middle" font-size="8" fill="#888888">sigs  1000</text>
+
+  <text x="285" y="296" font-size="11" fill="#555555">...</text>
+
+  <rect x="300" y="272" width="100" height="44" rx="5" fill="none" stroke="url(#blue)" stroke-width="1.2"/>
+  <text x="350" y="290" text-anchor="middle" font-size="9" fill="#00c2ff">SIG SWEEP</text>
+  <text x="350" y="303" text-anchor="middle" font-size="8" fill="#888888">window 16</text>
+  <text x="350" y="314" text-anchor="middle" font-size="8" fill="#888888">sigs  1000</text>
+
+  <text x="230" y="260" text-anchor="middle" font-size="9" fill="#555555">16 parallel slot-range calls</text>
+
+  <!-- arrow down to token construction -->
+  <line x1="205" y1="316" x2="205" y2="345" stroke="#00c2ff" stroke-width="1.2"/>
+  <polygon points="201,342 205,350 209,342" fill="#00c2ff"/>
+
+  <!-- token construction box -->
+  <rect x="60" y="350" width="290" height="44" rx="5" fill="none" stroke="#9945FF" stroke-width="1.5"/>
+  <text x="205" y="368" text-anchor="middle" font-size="10" fill="#9945FF" font-weight="bold">REAL TOKEN CONSTRUCTION</text>
+  <text x="205" y="382" text-anchor="middle" font-size="9" fill="#aaaaaa">slot:transactionIndex  from actual fetched data</text>
+  <text x="205" y="393" text-anchor="middle" font-size="8" fill="#666666">safe  validated  not guessed</text>
+
+  <!-- full fetch boxes -->
+  <rect x="430" y="272" width="100" height="44" rx="5" fill="none" stroke="url(#purple)" stroke-width="1.2"/>
+  <text x="480" y="290" text-anchor="middle" font-size="9" fill="#9945FF">FULL FETCH</text>
+  <text x="480" y="303" text-anchor="middle" font-size="8" fill="#888888">page 1</text>
+  <text x="480" y="314" text-anchor="middle" font-size="8" fill="#888888">full  100</text>
+
+  <rect x="540" y="272" width="100" height="44" rx="5" fill="none" stroke="url(#purple)" stroke-width="1.2"/>
+  <text x="590" y="290" text-anchor="middle" font-size="9" fill="#9945FF">FULL FETCH</text>
+  <text x="590" y="303" text-anchor="middle" font-size="8" fill="#888888">page 2</text>
+  <text x="590" y="314" text-anchor="middle" font-size="8" fill="#888888">full  100</text>
+
+  <text x="655" y="296" font-size="11" fill="#555555">...</text>
+
+  <rect x="670" y="272" width="100" height="44" rx="5" fill="none" stroke="url(#purple)" stroke-width="1.2"/>
+  <text x="720" y="290" text-anchor="middle" font-size="9" fill="#9945FF">FULL FETCH</text>
+  <text x="720" y="303" text-anchor="middle" font-size="8" fill="#888888">page N</text>
+  <text x="720" y="314" text-anchor="middle" font-size="8" fill="#888888">full  100</text>
+
+  <text x="600" y="260" text-anchor="middle" font-size="9" fill="#555555">all pages fired simultaneously</text>
+
+  <!-- arrow from token box to full fetch -->
+  <line x1="350" y1="372" x2="420" y2="316" stroke="#9945FF" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <polygon points="416,318 424,312 420,322" fill="#9945FF"/>
+
+  <!-- final output -->
+  <rect x="430" y="350" width="340" height="44" rx="5" fill="#9945FF" fill-opacity="0.1" stroke="#9945FF" stroke-width="1.5"/>
+  <text x="600" y="368" text-anchor="middle" font-size="10" fill="#9945FF" font-weight="bold">BALANCE CURVE OUTPUT</text>
+  <text x="600" y="382" text-anchor="middle" font-size="9" fill="#aaaaaa">sorted by slot  transactionIndex</text>
+  <text x="600" y="393" text-anchor="middle" font-size="8" fill="#666666">zero-delta filtered  ALT resolved  failed txs included</text>
+
+  <!-- arrow from full fetch to output -->
+  <line x1="600" y1="316" x2="600" y2="350" stroke="#9945FF" stroke-width="1.2"/>
+  <polygon points="596,347 600,355 604,347" fill="#9945FF"/>
+
+  <!-- legend -->
+  <rect x="60" y="400" width="10" height="10" rx="2" fill="#14F195" fill-opacity="0.3" stroke="#14F195" stroke-width="1"/>
+  <text x="76" y="409" font-size="8" fill="#888888">Wave 1  boundary</text>
+  <rect x="180" y="400" width="10" height="10" rx="2" fill="#00c2ff" fill-opacity="0.3" stroke="#00c2ff" stroke-width="1"/>
+  <text x="196" y="409" font-size="8" fill="#888888">Wave 2  sig sweep</text>
+  <rect x="310" y="400" width="10" height="10" rx="2" fill="#9945FF" fill-opacity="0.3" stroke="#9945FF" stroke-width="1"/>
+  <text x="326" y="409" font-size="8" fill="#888888">Wave 2  full fetch</text>
+</svg>
