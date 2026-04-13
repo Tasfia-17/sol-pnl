@@ -1,21 +1,17 @@
-// Wave 2 - sig sweep
-// Divide gap into 16 parallel slot-range windows
-// Fire all as signatures mode, limit=1000
-// Maps the entire gap in 1 RTT with 16 parallel calls
-// 16 windows chosen as empirical sweet spot: enough parallelism,
-// not so many that empty windows waste credits on sparse wallets
+// Real pagination token construction
+// paginationToken format: "slot:transactionIndex"
+// We construct tokens from ACTUAL fetched transaction data, not guessed slot:0 values.
+// The API validates tokens against real transaction positions.
+// Using fabricated slot:0 tokens risks incorrect results when a slot had
+// no transactions for the address - the cursor may land in the wrong position.
+// transactionIndex is exclusive to getTransactionsForAddress (not in standard RPC).
 
-const N_PROBES: u64 = 16;
-const SIG_LIMIT: u64 = 1000;
-
-fn divide_gap(start: u64, end: u64) -> Vec<(u64, u64)> {
-    let size = end.saturating_sub(start);
-    let chunk = (size / N_PROBES).max(1);
-    (0..N_PROBES).map(|i| {
-        let s = start + i * chunk;
-        let e = if i == N_PROBES - 1 { end } else { s + chunk - 1 };
-        (s, e)
-    }).collect()
+fn real_token(slot: u64, tx_index: u64) -> String {
+    format!("{slot}:{tx_index}")
 }
 
-fn main() { println!("sig sweep stub"); }
+fn main() {
+    // example: last sig in page has slot=280_000_000, tx_index=42
+    let tok = real_token(280_000_000, 42);
+    println!("token: {tok}"); // "280000000:42"
+}
